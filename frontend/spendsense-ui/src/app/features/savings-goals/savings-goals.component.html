@@ -1,0 +1,47 @@
+<div class="savings-goals">
+  <div class="savings-goals__header">
+    <h2 class="savings-goals__title">Savings Goals</h2>
+    <p-button label="New Goal" icon="pi pi-plus" (onClick)="showGoalDialog.set(true)" />
+  </div>
+
+  <div class="savings-goals__grid">
+    @for (g of goals(); track g.id) {
+      <p-card [header]="g.name">
+        @if (g.isCompleted) {
+          <p-tag value="Completed" severity="success" styleClass="mb-2" />
+        }
+        <p class="goal-card__amounts">
+          {{ formatCurrency(g.savedAmount) }} of {{ formatCurrency(g.targetAmount) }}
+        </p>
+        <p-progressBar [value]="g.progressPercent" [showValue]="false" />
+        @if (g.deadline) {
+          <p class="goal-card__deadline">Target: {{ g.deadline | date:'mediumDate' }}</p>
+        }
+        <p-button label="Add Funds" icon="pi pi-plus" severity="secondary" [text]="true"
+          styleClass="mt-2" (onClick)="openAddFunds(g.id)" />
+      </p-card>
+    }
+    @if (!goals().length) {
+      <p class="savings-goals__empty">No savings goals yet — create one to start tracking progress.</p>
+    }
+  </div>
+
+  <p-dialog header="New Savings Goal" [(visible)]="goalDialogVisible" [modal]="true" [style]="{ width: '380px' }">
+    <form [formGroup]="goalForm" (ngSubmit)="submitGoal()" class="dialog-form">
+      <input pInputText formControlName="name" placeholder="Goal name (e.g. Emergency Fund)" class="w-full" />
+      <p-inputNumber formControlName="targetAmount" mode="currency" currency="PHP"
+        placeholder="Target amount" styleClass="w-full" />
+      <p-datePicker formControlName="deadline" dateFormat="yy-mm-dd"
+        placeholder="Deadline (optional)" styleClass="w-full" />
+      <p-button label="Create Goal" type="submit" styleClass="w-full" [disabled]="goalForm.invalid" />
+    </form>
+  </p-dialog>
+
+  <p-dialog header="Add Funds" [(visible)]="fundsDialogVisible" [modal]="true" [style]="{ width: '320px' }">
+    <form [formGroup]="fundsForm" (ngSubmit)="submitFunds()" class="dialog-form">
+      <p-inputNumber formControlName="amount" mode="currency" currency="PHP"
+        placeholder="Amount to add" styleClass="w-full" />
+      <p-button label="Add" type="submit" styleClass="w-full" [disabled]="fundsForm.invalid" />
+    </form>
+  </p-dialog>
+</div>

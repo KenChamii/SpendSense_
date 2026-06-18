@@ -1,0 +1,53 @@
+<div class="insights">
+  <div class="insights__header">
+    <h2 class="insights__title">Spending Insights</h2>
+    <p-button label="Analyze This Month" icon="pi pi-chart-bar"
+      (onClick)="analyze()" [loading]="loading()" />
+  </div>
+
+  @if (result()) {
+    <p-card styleClass="mb-3">
+      <p class="insights__summary">{{ result()!.summary }}</p>
+      <p-tag
+        [value]="result()!.netStatus === 'positive' ? 'Positive Balance' : 'In Deficit'"
+        [severity]="result()!.netStatus === 'positive' ? 'success' : 'danger'" />
+    </p-card>
+
+    @if (result()!.budgetAlerts.length) {
+      <p-card header="Budget Alerts" styleClass="mb-3">
+        @for (alert of result()!.budgetAlerts; track alert.categoryName) {
+          <div class="insights__alert-row">
+            <span>{{ alert.categoryName }}</span>
+            <p-tag
+              [value]="alert.severity === 'danger' ? 'Over by ' + formatCurrency(alert.overBy) : 'Near limit'"
+              [severity]="alert.severity === 'danger' ? 'danger' : 'warn'" />
+          </div>
+        }
+      </p-card>
+    }
+
+    <div class="insights__panels">
+      <p-card header="Observations">
+        <ul class="insights__list">
+          @for (obs of result()!.observations; track obs) {
+            <li>{{ obs }}</li>
+          }
+        </ul>
+      </p-card>
+      <p-card header="Suggestions">
+        <ul class="insights__list">
+          @for (s of result()!.suggestions; track s) {
+            <li>{{ s }}</li>
+          }
+        </ul>
+      </p-card>
+      <p-card header="What You Did Well">
+        <ul class="insights__list">
+          @for (p of result()!.positives; track p) {
+            <li>{{ p }}</li>
+          }
+        </ul>
+      </p-card>
+    </div>
+  }
+</div>

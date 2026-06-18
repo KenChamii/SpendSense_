@@ -1,0 +1,12 @@
+﻿@if (auth.isLoggedIn()) {
+  <div class="app-shell">
+    <app-navbar />
+    <main class="app-content animate-enter">
+      <router-outlet />
+    </main>
+  </div>
+} @else {
+  <main class="app-content animate-enter">
+    <router-outlet />
+  </main>
+}

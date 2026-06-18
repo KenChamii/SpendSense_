@@ -1,0 +1,27 @@
+<div class="dashboard">
+  <h2 class="dashboard__title">Dashboard</h2>
+
+  <div class="dashboard__summary">
+    <p-card>
+      <span class="summary-label">Total Income</span>
+      <p class="summary-value summary-value--income">{{ formatCurrency(totalIncome()) }}</p>
+    </p-card>
+    <p-card>
+      <span class="summary-label">Total Expenses</span>
+      <p class="summary-value summary-value--expense">{{ formatCurrency(totalExpenses()) }}</p>
+    </p-card>
+    <p-card>
+      <span class="summary-label">Net Balance</span>
+      <p class="summary-value">{{ formatCurrency(netBalance()) }}</p>
+    </p-card>
+  </div>
+
+  <div class="dashboard__charts">
+    <p-card header="Income vs Expenses">
+      <p-chart type="bar" [data]="barChartData()" />
+    </p-card>
+    <p-card header="Spending by Category">
+      <p-chart type="doughnut" [data]="categoryChartData()" />
+    </p-card>
+  </div>
+</div>

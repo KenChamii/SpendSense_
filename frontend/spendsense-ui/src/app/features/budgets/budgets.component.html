@@ -1,0 +1,33 @@
+
+<div class="budgets">
+  <div class="budgets__header">
+    <h2 class="budgets__title">Budgets — {{ monthName }}</h2>
+    <p-button label="Set Budget" icon="pi pi-plus" (onClick)="showDialog.set(true)" />
+  </div>
+
+  <div class="budgets__grid">
+    @for (b of budgets(); track b.id) {
+      <p-card [header]="b.categoryName">
+        <p class="budget-card__amounts">{{ formatCurrency(b.spent) }} of {{ formatCurrency(b.amount) }}</p>
+        <p-progressBar [value]="percentOf(b)" [showValue]="false"
+          [styleClass]="b.spent > b.amount ? 'progress-over' : ''" />
+        <p class="budget-card__status" [class.budget-card__status--over]="b.spent > b.amount">
+          {{ b.spent > b.amount ? 'Over budget' : (b.amount - b.spent | number) + ' remaining' }}
+        </p>
+      </p-card>
+    }
+    @if (!budgets().length) {
+      <p class="budgets__empty">No budgets set for this month yet.</p>
+    }
+  </div>
+
+  <p-dialog header="Set Monthly Budget" [(visible)]="dialogVisible" [modal]="true" [style]="{ width: '380px' }">
+    <form [formGroup]="form" (ngSubmit)="submit()" class="dialog-form">
+      <p-select [options]="categories()" optionLabel="name" optionValue="id"
+        formControlName="categoryId" placeholder="Category" styleClass="w-full" />
+      <p-inputNumber formControlName="amount" mode="currency" currency="PHP"
+        placeholder="Monthly limit" styleClass="w-full" />
+      <p-button label="Save" type="submit" styleClass="w-full" [disabled]="form.invalid" />
+    </form>
+  </p-dialog>
+</div>

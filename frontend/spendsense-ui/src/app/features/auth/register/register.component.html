@@ -1,0 +1,48 @@
+﻿<div class="auth-page">
+  <section class="auth-panel">
+    <div class="auth-brand">
+      <span class="auth-logo"><span class="auth-logo-mark">S</span>SpendSense</span>
+      <p class="auth-brand__text">Create your account and start tracking cash flow, budgets, and goals more effectively.</p>
+    </div>
+    <div class="auth-visual">
+      <div class="auth-pill auth-pill--primary">Safe budgeting</div>
+      <div class="auth-pill auth-pill--secondary">Automatic insights</div>
+      <div class="auth-pill auth-pill--accent">Smart savings</div>
+    </div>
+  </section>
+
+  <section class="auth-card">
+    <div class="auth-card__header">
+      <span class="auth-card__subtitle">Sign up</span>
+      <h2 class="auth-card__title">Create Your Account</h2>
+      <p class="auth-card__description">Join SpendSense and gain a better view of your monthly spending and saving habits.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <div class="auth-form__field">
+        <label>Name</label>
+        <input pInputText formControlName="name" class="w-full" />
+      </div>
+
+      <div class="auth-form__field">
+        <label>Email</label>
+        <input pInputText type="email" formControlName="email" class="w-full" />
+      </div>
+
+      <div class="auth-form__field">
+        <label>Password</label>
+        <p-password formControlName="password" [toggleMask]="true"
+          styleClass="w-full" inputStyleClass="w-full" />
+      </div>
+
+      @if (error()) {
+        <p-message severity="error" [text]="error()!" styleClass="w-full" />
+      }
+
+      <p-button label="Register" type="submit" styleClass="w-full auth-button"
+        [loading]="loading()" [disabled]="form.invalid" />
+
+      <p class="auth-card__footer">Already have an account? <a routerLink="/login">Log in</a></p>
+    </form>
+  </section>
+</div>

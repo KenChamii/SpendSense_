@@ -1,0 +1,49 @@
+.budgets {
+  padding: 1.5rem;
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+  }
+
+  &__title {
+    margin: 0;
+  }
+
+  &__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  &__empty {
+    color: var(--text-color-secondary);
+  }
+}
+
+.budget-card {
+  &__amounts {
+    margin: 0 0 0.5rem;
+    font-size: 0.95rem;
+  }
+
+  &__status {
+    margin: 0.5rem 0 0;
+    font-size: 0.85rem;
+    color: var(--text-color-secondary);
+
+    &--over {
+      color: #f44336;
+      font-weight: 600;
+    }
+  }
+}
+
+.dialog-form {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 0.5rem;
+}

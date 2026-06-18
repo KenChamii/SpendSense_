@@ -1,0 +1,70 @@
+<div class="transactions">
+  <div class="transactions__header">
+    <h2 class="transactions__title">Transactions</h2>
+    <div class="transactions__actions">
+      <p-button label="Export CSV" icon="pi pi-download" severity="secondary" (onClick)="exportCsv()" />
+      <p-button label="Add Transaction" icon="pi pi-plus" (onClick)="showDialog.set(true)" />
+    </div>
+  </div>
+
+  <p-table [value]="transactions()" [paginator]="true" [rows]="10">
+    <ng-template pTemplate="header">
+      <tr>
+        <th>Date</th>
+        <th>Category</th>
+        <th>Description</th>
+        <th>Type</th>
+        <th>Amount</th>
+        <th></th>
+      </tr>
+    </ng-template>
+    <ng-template pTemplate="body" let-t>
+      <tr>
+        <td>{{ t.transactionDate | date:'mediumDate' }}</td>
+        <td>
+          <i [class]="'pi ' + t.categoryIcon" [style.color]="t.categoryColor"></i>
+          {{ t.categoryName }}
+        </td>
+        <td>{{ t.description }}</td>
+        <td>
+          <span [class]="t.type === 'income' ? 'type-badge type-badge--income' : 'type-badge type-badge--expense'">
+            {{ t.type === 'income' ? 'Income' : 'Expense' }}
+          </span>
+        </td>
+        <td>{{ formatCurrency(t.amount) }}</td>
+        <td>
+          <p-button icon="pi pi-trash" severity="danger" [text]="true" (onClick)="confirmDelete(t.id)" />
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+
+  <div class="transactions__overlay" *ngIf="dialogVisible" (click)="dialogVisible = false"></div>
+
+  <aside class="transactions__sidebar" [class.open]="dialogVisible" aria-hidden="{{ !dialogVisible }}">
+    <div class="sidebar__header">
+      <div>
+        <h3>Add Transaction</h3>
+        <p class="sidebar__subtitle">Quick entry for income or expense</p>
+      </div>
+      <button type="button" class="sidebar__close" (click)="dialogVisible = false" aria-label="Close sidebar">×</button>
+    </div>
+    <form [formGroup]="form" (ngSubmit)="submit()" class="dialog-form">
+      <p-select [options]="categories()" optionLabel="name" optionValue="id"
+        formControlName="categoryId" placeholder="Category" styleClass="w-full" />
+      <p-select [options]="typeOptions" formControlName="type"
+        placeholder="Type" styleClass="w-full" />
+      <p-inputNumber formControlName="amount" mode="currency" currency="PHP"
+        placeholder="Amount" styleClass="w-full" />
+      <input pInputText formControlName="description" placeholder="Description" class="w-full" />
+      <p-datePicker formControlName="transactionDate" dateFormat="yy-mm-dd" styleClass="w-full" />
+      <div class="dialog-form__checkbox">
+        <p-checkbox formControlName="isRecurring" [binary]="true" inputId="isRecurring" />
+        <label for="isRecurring">Recurring (monthly)</label>
+      </div>
+      <p-button label="Save" type="submit" styleClass="w-full" [disabled]="form.invalid" />
+    </form>
+  </aside>
+
+  <p-confirmDialog />
+</div>

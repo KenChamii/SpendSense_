@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="SpendSense.API/SpendSense.API.csproj" />
+  <Project Path="SpendSense.App/SpendSense.App.csproj" />
+</Solution>

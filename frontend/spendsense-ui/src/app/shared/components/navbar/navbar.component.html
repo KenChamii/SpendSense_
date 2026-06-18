@@ -1,0 +1,21 @@
+<aside class="sidebar">
+  <div class="sidebar__brand">
+    <span class="sidebar__mark">S</span>
+    <div>
+      <span class="sidebar__title">SpendSense</span>
+      <p class="sidebar__subtitle">Smart personal finance</p>
+    </div>
+  </div>
+
+  <nav class="sidebar__nav">
+    <a routerLink="/dashboard" routerLinkActive="active" class="sidebar__link">Dashboard</a>
+    <a routerLink="/transactions" routerLinkActive="active" class="sidebar__link">Transactions</a>
+    <a routerLink="/budgets" routerLinkActive="active" class="sidebar__link">Budgets</a>
+    <a routerLink="/savings-goals" routerLinkActive="active" class="sidebar__link">Savings Goals</a>
+    <a routerLink="/insights" routerLinkActive="active" class="sidebar__link">Insights</a>
+  </nav>
+
+  <div class="sidebar__footer">
+    <p-button label="Logout" icon="pi pi-sign-out" severity="secondary" [text]="true" (onClick)="auth.logout()" />
+  </div>
+</aside>
